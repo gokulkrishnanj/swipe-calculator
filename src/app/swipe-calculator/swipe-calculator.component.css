@@ -40,13 +40,11 @@ input {
 }
 
 #info-button{
-    border: 2px solid rgb(36, 35, 35);
-    border-radius: 10px;
-    height: 30px;
-    margin: 10px 0px;
-    margin-left: 10px;
+    flex: 0 0 auto;
+    border-radius: 50px;
+    margin: 0;
     background-color: #000;
-    color: #fff;
+    color: orangered;
 }
 
 input:focus {
@@ -86,7 +84,7 @@ textarea:hover{
 
 .swipe-records-deatils-input, .swipe-calculation-results-container{
     border: 2px solid rgb(36, 35, 35);
-    border-radius: 20px;
+    border-radius: 10px;
     padding: 20px;
 }
 
@@ -119,7 +117,7 @@ textarea:hover{
 
 .swipe-calculator-header h1 {
     margin: 0 0 8px;
-    color: #fff;
+    color: orangered;
     font-family: monospace;
     font-size: clamp(1.5rem, 4vw, 2rem);
     font-weight: bold;
@@ -141,7 +139,7 @@ textarea:hover{
     max-width: 100%;
     padding: 12px 16px;
     border: 2px solid orangered;
-    border-radius: 20px;
+    border-radius: 10px;
 }
 
 .system-time {
@@ -256,4 +254,24 @@ textarea:hover{
 
 .swipe-calculation-buttons-container mat-icon{
     margin: 0;
+}
+
+.date-format-info-container{
+   flex: 1 1 auto;
+   min-width: 0;
+   color: #9a9696;
+   font-weight: bold;
+   font-family: monospace;
+   overflow-wrap: anywhere;
+}
+
+.format-info-container{
+   box-sizing: border-box;
+   border: 2px solid #9a9696;
+   border-radius: 10px;
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   width: 100%;
+   padding: 10px;
 }
