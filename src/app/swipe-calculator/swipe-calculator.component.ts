@@ -7,14 +7,17 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 })
 export class SwipeCalculatorComponent implements OnInit , OnDestroy{
 
-  constructor() { }
 
- currentDateTime: Date = new Date();
+public currentDateTime: Date = new Date();
 private timerId: ReturnType<typeof setInterval> | undefined;
 private swipeRecord: string | undefined = '';
-private targetHours: Number| undefined;
-private isValidTargetHours: boolean= true;
+private targetHours: number;
+public isValidTargetHours: boolean= true;
 public defaultTargetHours: Number=9;
+
+  constructor() {
+    this.targetHours=0;
+  }
 
   ngOnInit(): void {
     this.timerId = setInterval(() => {
@@ -30,28 +33,38 @@ public defaultTargetHours: Number=9;
 
   onFormSwipePaste(event: ClipboardEvent): void {
     this.swipeRecord = event.clipboardData?.getData('text');
-    console.log('swiperecord', this.swipeRecord);
+    // console.log('swiperecord', this.swipeRecord);
   }
 
   onFormSwipeInput(event: Event): void{
     const inputElement = event?.target as HTMLInputElement;
     this.swipeRecord = inputElement.value;
-    console.log("pasted swipe: ", this.swipeRecord);
+    // console.log("pasted swipe: ", this.swipeRecord);
   }
 
   onTargetHourInput(event: Event): void{
     const inputElement = event.target as HTMLInputElement;
     this.targetHours  = Number(inputElement.value);
-    console.log("targethours",this.targetHours);
+    // console.log("targethours9876drtcfghjk",this.targetHours);
+    this.isValidTargetHours = true;
+    this.validateTargetHours();
   }
 
   onTargetHourPaste(event: Event): void {
     const inputElement = event.target as HTMLInputElement;
     this.targetHours = Number(inputElement.value);
-    console.log("targethoursPaste",this.targetHours);
+    // console.log("targethoursPaste",this.targetHours);
+    this.isValidTargetHours = true;
+    this.validateTargetHours();
   }
 
   validateTargetHours():void{
+    console.log('target hours validation method call' + 'current target hours, '+this.targetHours);
+    if(this.targetHours<=0 || this.targetHours>10){
+      console.log('target hours', this.targetHours);
+      this.isValidTargetHours = false;
+    }
+    console.log('this.isValidTargetHOurs', this.isValidTargetHours);
   }
 
 }

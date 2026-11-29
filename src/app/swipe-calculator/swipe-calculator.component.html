@@ -25,7 +25,11 @@
                 <form (paste)="onFormSwipePaste($event)" (input)="onFormSwipeInput($event)">
                     <textarea class = "input-text-area",placeholder="Please paste the swipe records.", rows="10",></textarea>
                     <label id="target-hours-input" for="target-hours">Target Hours</label><br>
-                    <input (paste)="onTargetHourInput($event)" (input)="onTargetHourPaste($event)" type="number" id="target-hours" name="target-hours", value={{defaultTargetHours}}><br>
+                    <input (input)="onTargetHourInput($event)" (paste)="onTargetHourPaste($event)" type="number" id="target-hours" name="target-hours", value={{defaultTargetHours}}><br>
+                    <div id="target-time-alert-container" *ngIf="!isValidTargetHours">
+                        <mat-icon id="info-button-target-hour">info</mat-icon>
+                        <span>Target time should be from 1 to 10.</span>
+                    </div>
                     <div class="swipe-calculation-buttons-container">
                         <div>
                             <button id="calculate-button" type="submit"><mat-icon>calculate</mat-icon>Calculate</button>
