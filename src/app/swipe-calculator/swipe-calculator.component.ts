@@ -14,6 +14,8 @@ private swipeRecord: string | undefined = '';
 private targetHours: number;
 public isValidTargetHours: boolean= true;
 public defaultTargetHours: Number=9;
+public inSwipesList: Object[]=[]; 
+public outSwipesList: Object[]=[];
 
   constructor() {
     this.targetHours=0;
@@ -65,6 +67,11 @@ public defaultTargetHours: Number=9;
       this.isValidTargetHours = false;
     }
     console.log('this.isValidTargetHOurs', this.isValidTargetHours);
+  }
+
+  onSubmit(event: Event): void {
+    console.log('submit called');
+    event.preventDefault();
   }
 
 }

@@ -22,7 +22,7 @@
     <div class="swipe-calculation-main-body-container">
         <div class = "swipe-records-deatils-input">
             <h3>Swipe Records</h3>
-                <form (paste)="onFormSwipePaste($event)" (input)="onFormSwipeInput($event)">
+                <form (paste)="onFormSwipePaste($event)" (input)="onFormSwipeInput($event)" (submit)="onSubmit($event)">
                     <textarea class = "input-text-area",placeholder="Please paste the swipe records.", rows="10",></textarea>
                     <label id="target-hours-input" for="target-hours">Target Hours</label><br>
                     <input (input)="onTargetHourInput($event)" (paste)="onTargetHourPaste($event)" type="number" id="target-hours" name="target-hours", value={{defaultTargetHours}}><br>
