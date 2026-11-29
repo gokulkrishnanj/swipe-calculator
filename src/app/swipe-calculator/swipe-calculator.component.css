@@ -275,3 +275,19 @@ textarea:hover{
    width: 100%;
    padding: 10px;
 }
+
+#target-time-alert-container{
+    display: flex;
+    flex-direction: row;
+    overflow: auto;
+    align-items: center;
+    border: 2px solid #9a9696;
+    background-color: orange;
+    border-radius: 10px;
+    color: #fff;
+    padding: 3px;
+    gap: 5px;
+    margin: 5px 0px 10px 0px;
+    font-weight: bold;
+    font-family: monospace;
+}
