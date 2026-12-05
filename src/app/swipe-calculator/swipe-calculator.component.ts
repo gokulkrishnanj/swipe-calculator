@@ -13,9 +13,9 @@ export class SwipeCalculatorComponent implements OnInit , OnDestroy{
 public currentDateTime: Date = new Date();
 private timerId: ReturnType<typeof setInterval> | undefined;
 public swipeRecord: string | undefined = '';
-private targetHours: number;
+public targetHours: number=0;
 public isValidTargetHours: boolean= true;
-public defaultTargetHours: Number=9;
+public defaultTargetHours: number=9;
 public allSwipes: Time[] | undefined;
 public inSwipesList: Time[] | undefined; 
 public outSwipesList: Time[] | undefined;
@@ -23,7 +23,7 @@ public swipeDate: Date | undefined;
 public bayStatus: BayStatus | undefined;
 
   constructor() {
-    this.targetHours=0;
+    this.targetHours = this.defaultTargetHours;
   }
 
   ngOnInit(): void {
@@ -33,42 +33,24 @@ public bayStatus: BayStatus | undefined;
   }
 
   ngOnDestroy(): void {
-  if (this.timerId !== undefined) {
-    clearInterval(this.timerId);
-  }
-  }
-
-  onFormSwipePaste(event: ClipboardEvent): void {
-    this.swipeRecord = event.clipboardData?.getData('text');
-    // console.log('swiperecord', this.swipeRecord);
-    this.parseAndSegregateSwipes(String(this.swipeRecord));
+    if (this.timerId !== undefined) {
+      clearInterval(this.timerId);
+    }
   }
 
-  onFormSwipeInput(event: Event): void{
-    const inputElement = event?.target as HTMLInputElement;
-    this.swipeRecord = inputElement.value;
-    console.log("pasted swipe: ", this.swipeRecord);
-    this.parseAndSegregateSwipes(this.swipeRecord);
-  }
-
-  onTargetHourInput(event: Event): void{
-    const inputElement = event.target as HTMLInputElement;
-    this.targetHours  = Number(inputElement.value);
-    // console.log("targethours9876drtcfghjk",this.targetHours);
-    this.isValidTargetHours = true;
-    this.validateTargetHours();
-  }
-
-  onTargetHourPaste(event: Event): void {
-    const inputElement = event.target as HTMLInputElement;
-    this.targetHours = Number(inputElement.value);
-    // console.log("targethoursPaste",this.targetHours);
-    this.isValidTargetHours = true;
-    this.validateTargetHours();
+  onFormSwipeInput(): void{
+    console.log("swipe paste or input", this.swipeRecord);
+    if(this.swipeRecord !=null)
+      this.parseAndSegregateSwipes(this.swipeRecord);
   }
 
   validateTargetHours():void{
     console.log('target hours validation method call' + 'current target hours, '+this.targetHours);
+    this.isValidTargetHours=true;
+    if(this.targetHours===undefined || this.targetHours ==null){
+      this.isValidTargetHours=false;
+      return;
+    }
     if(this.targetHours<=0 || this.targetHours>10){
       console.log('target hours', this.targetHours);
       this.isValidTargetHours = false;
@@ -78,6 +60,8 @@ public bayStatus: BayStatus | undefined;
 
   onSubmit(event: Event): void {
     console.log('submit called');
+    console.log('swiperecord: ', this.swipeRecord);
+    console.log('default time: ', this.targetHours);
     event.preventDefault();
   }
 
