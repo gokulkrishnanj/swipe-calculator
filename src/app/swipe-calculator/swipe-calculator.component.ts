@@ -1,6 +1,8 @@
 import { Time } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { BayStatus } from './models/BayStatus';
+import { CustomTime } from './models/CustomTime';
+import { min } from 'rxjs';
 
 @Component({
   selector: 'app-swipe-calculator',
@@ -16,15 +18,15 @@ public swipeRecord: string | undefined = '';
 public targetHours: number=0;
 public isValidTargetHours: boolean= true;
 public defaultTargetHours: number=9;
-public allSwipes: Time[] | undefined;
-public inSwipesList: Time[] | undefined; 
-public outSwipesList: Time[] | undefined;
+public allSwipes: CustomTime[] | undefined;
+public inSwipesList: CustomTime[] | undefined; 
+public outSwipesList: CustomTime[] | undefined;
 public swipeDate: Date | undefined;
 public bayStatus: BayStatus | undefined;
 public targetHourAlert: string| undefined='';
-public bayInsideTime: Date | undefined;
-public bayOutSideTime: Date | undefined;
-public timeLeftToCompleteEffectiveHours: Date|undefined;
+public bayInsideTime: CustomTime | undefined;
+public bayOutSideTime: CustomTime | undefined;
+public timeLeftToCompleteEffectiveHours: CustomTime|undefined;
 
   constructor() {
     this.targetHours = this.defaultTargetHours;
@@ -81,7 +83,7 @@ public timeLeftToCompleteEffectiveHours: Date|undefined;
   }
 
   public parseAndSegregateSwipes(rawText: string): void {
-    console.log('swipe data extraction method called');
+    console.log('swipe data extraction method called', rawText);
     // 1. Extract and set swipeDate (Date)
     const dateMatch = rawText.match(/\b(\d{2})\/(\d{2})\/(\d{4})\b/);
     if (dateMatch) {
@@ -91,13 +93,17 @@ public timeLeftToCompleteEffectiveHours: Date|undefined;
 
     // 2. Extract all HH:MM:SS strings and sort chronologically
     const rawTimes = (rawText.match(/\b\d{2}:\d{2}:\d{2}\b/g) || []).sort();
-
+    console.log('rawtime', rawTimes);
+    console.log("raw time", rawTimes);
     // 3. Map to Angular's Time[] type
     this.allSwipes = rawTimes.map(timeStr => {
-      const [hours, minutes] = timeStr.split(':').map(Number);
-      return { hours, minutes };
+      const [hours, minutes, seconds] = timeStr.split(':').map(Number);
+      console.log('hours while extract', hours);
+      console.log('minutes while extract', minutes);
+      console.log('seconds while extract', seconds);
+      return { hours, minutes, seconds };
     });
-
+    console.log("all swipes, ", this.allSwipes);
     // 4. Segregate into In (even indices) and Out (odd indices) Time[] lists
     this.inSwipesList = this.allSwipes.filter((_, index) => index % 2 === 0);
     this.outSwipesList = this.allSwipes.filter((_, index) => index % 2 !== 0);
@@ -116,15 +122,54 @@ public timeLeftToCompleteEffectiveHours: Date|undefined;
         this.bayStatus = BayStatus.InsideBay;
       }
     }
-    console.log('swipe date', this.swipeDate);
-    console.log('all swipes, ',this.allSwipes);
     console.log('in list ', this.inSwipesList);
     console.log('out list ', this.outSwipesList);
+    this.calculateDurations(this.inSwipesList, this.outSwipesList);
+    console.log('total in time ', this.bayInsideTime);
+    console.log('total out time, ', this.bayOutSideTime);
+    console.log('swipe date', this.swipeDate);
+    console.log('all swipes, ',this.allSwipes);
     console.log('bay status ', this.bayStatus);
   }
 
-  public calculateDurations(inSwipes: Time[], outSwipes: Time[]): void {
-    
+  public calculateDurations(inSwipes: CustomTime[], outSwipes: CustomTime[]): void {
+    const inSwipeCount: number = inSwipes.length;
+    const outSwipeCount: number = outSwipes.length;
+    const swipePairs = inSwipeCount<=outSwipeCount?inSwipeCount:outSwipeCount;
+    let totalInTime: number=0;
+    let totalOutTime: number=0;
+    const currentDateTime: Date = new Date();
+    const currentTime: CustomTime = {hours: currentDateTime.getHours(), minutes: currentDateTime.getMinutes(), seconds: currentDateTime.getSeconds()}
+    console.log("dvwehdfbcioefjjowfviowjfbhvbijovd", currentTime);
+    if(inSwipeCount>outSwipeCount){
+      totalInTime+= (this.convertTimeToSeconds(currentTime) - this.convertTimeToSeconds(inSwipes[inSwipeCount-1]));
+    }
+    for(let i=0; i<=swipePairs;i++){
+      totalInTime+= (this.convertTimeToSeconds(outSwipes[i])- this.convertTimeToSeconds(inSwipes[i]));
+      if(i===swipePairs && inSwipeCount===outSwipeCount){
+        totalOutTime+= (this.convertTimeToSeconds(currentTime)- this.convertTimeToSeconds(outSwipes[i]));
+      }
+      else{
+        totalOutTime+= (this.convertTimeToSeconds(inSwipes[i+1])- this.convertTimeToSeconds(outSwipes[i]));
+      }
+    }
+    this.bayInsideTime = this.convertSecondsToCustomTime(totalInTime);
+    this.bayOutSideTime = this.convertSecondsToCustomTime(totalOutTime);
+  }
+
+  private convertTimeToSeconds(time: CustomTime): number{
+    console.log("timfhdbjevef", time);
+    console.log("hours ---------------------", time.hours);
+    console.log("minutes ---------------------", time.minutes);
+    console.log("seconds ---------------------", time.seconds);
+    return (time.hours*3600) + (time.minutes*60) + time.seconds;
+  }
+
+  private convertSecondsToCustomTime(timeInSeconds: number): CustomTime {
+    const hours: number = timeInSeconds/3600;
+    const minutes: number = (timeInSeconds%3600)/60;
+    const seconds: number = (timeInSeconds%3600)%60;
+    return {hours: hours, minutes: minutes, seconds:seconds};
   }
 
 }

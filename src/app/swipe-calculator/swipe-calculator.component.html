@@ -23,7 +23,7 @@
         <div class = "swipe-records-deatils-input">
             <h3>Swipe Records</h3>
                 <form (submit)="onSubmit($event)" (input)="onFormSwipeInput()">
-                    <textarea class = "input-text-area",placeholder="Please paste the swipe records.", rows="10" ,[(ngModel)]="swipeRecord" name="swipe-records"></textarea>
+                    <textarea class = "input-text-area" , name="swipe-records" ,placeholder="Please paste the swipe records.", rows="10", [(ngModel)]="swipeRecord"></textarea>
                     <label id="target-hours-input" for="target-hours">Target Hours</label><br>
                     <input (input)="validateTargetHours()" type="number" id="target-hours" name="target-hours", [(ngModel)]="targetHours"><br>
                     <div id="target-time-alert-container" *ngIf="!isValidTargetHours">
