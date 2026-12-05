@@ -22,6 +22,9 @@ public outSwipesList: Time[] | undefined;
 public swipeDate: Date | undefined;
 public bayStatus: BayStatus | undefined;
 public targetHourAlert: string| undefined='';
+public bayInsideTime: Date | undefined;
+public bayOutSideTime: Date | undefined;
+public timeLeftToCompleteEffectiveHours: Date|undefined;
 
   constructor() {
     this.targetHours = this.defaultTargetHours;
@@ -62,9 +65,8 @@ public targetHourAlert: string| undefined='';
   }
 
   onSubmit(event: Event): void {
-    console.log('submit called');
-    console.log('swiperecord: ', this.swipeRecord);
-    console.log('default time: ', this.targetHours);
+    if(this.swipeRecord!=undefined && this.swipeRecord!=null)
+      this.parseAndSegregateSwipes(this.swipeRecord)
     event.preventDefault();
   }
 
@@ -99,17 +101,30 @@ public targetHourAlert: string| undefined='';
     // 4. Segregate into In (even indices) and Out (odd indices) Time[] lists
     this.inSwipesList = this.allSwipes.filter((_, index) => index % 2 === 0);
     this.outSwipesList = this.allSwipes.filter((_, index) => index % 2 !== 0);
-    if(this.allSwipes.length%2===0){
-      this.bayStatus = BayStatus.OutsideBay;
+    const currentDate : Date= new Date();
+    console.log('currentdate : ', currentDate);
+    console.log('swipe date::', this.swipeDate);
+    if(this.swipeDate!=undefined && this.swipeDate!=null && this.swipeDate!=currentDate){
+        this.bayStatus = this.swipeDate>currentDate?BayStatus.NextDay:BayStatus.PreviousDay;
+        console.log("bays")
     }
     else{
-      this.bayStatus = BayStatus.InsideBay;
+      if(this.allSwipes.length%2===0){
+        this.bayStatus = BayStatus.OutsideBay;
+      }
+      else{
+        this.bayStatus = BayStatus.InsideBay;
+      }
     }
     console.log('swipe date', this.swipeDate);
     console.log('all swipes, ',this.allSwipes);
     console.log('in list ', this.inSwipesList);
     console.log('out list ', this.outSwipesList);
     console.log('bay status ', this.bayStatus);
+  }
+
+  public calculateDurations(inSwipes: Time[], outSwipes: Time[]): void {
+    
   }
 
 }
