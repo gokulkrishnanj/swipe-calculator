@@ -21,6 +21,7 @@ public inSwipesList: Time[] | undefined;
 public outSwipesList: Time[] | undefined;
 public swipeDate: Date | undefined;
 public bayStatus: BayStatus | undefined;
+public targetHourAlert: string| undefined='';
 
   constructor() {
     this.targetHours = this.defaultTargetHours;
@@ -49,10 +50,12 @@ public bayStatus: BayStatus | undefined;
     this.isValidTargetHours=true;
     if(this.targetHours===undefined || this.targetHours ==null){
       this.isValidTargetHours=false;
+      this.targetHourAlert = "Target hours cannot be empty";
       return;
     }
     if(this.targetHours<=0 || this.targetHours>10){
       console.log('target hours', this.targetHours);
+      this.targetHourAlert = "Target hours value must be from 1-10"
       this.isValidTargetHours = false;
     }
     console.log('this.isValidTargetHOurs', this.isValidTargetHours);

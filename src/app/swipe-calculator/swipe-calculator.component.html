@@ -28,7 +28,7 @@
                     <input (input)="validateTargetHours()" type="number" id="target-hours" name="target-hours", [(ngModel)]="targetHours"><br>
                     <div id="target-time-alert-container" *ngIf="!isValidTargetHours">
                         <mat-icon id="info-button-target-hour">info</mat-icon>
-                        <span>Target time should be from 1 to 10.</span>
+                        <span>{{targetHourAlert}}</span>
                     </div>
                     <div class="swipe-calculation-buttons-container">
                         <div>
