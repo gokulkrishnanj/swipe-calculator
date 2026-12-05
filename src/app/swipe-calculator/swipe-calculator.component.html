@@ -22,13 +22,13 @@
     <div class="swipe-calculation-main-body-container">
         <div class = "swipe-records-deatils-input">
             <h3>Swipe Records</h3>
-                <form (paste)="onFormSwipePaste($event)" (input)="onFormSwipeInput($event)" (submit)="onSubmit($event)">
-                    <textarea class = "input-text-area",placeholder="Please paste the swipe records.", rows="10",></textarea>
+                <form (submit)="onSubmit($event)" (input)="onFormSwipeInput()">
+                    <textarea class = "input-text-area" , name="swipe-records" ,placeholder="Please paste the swipe records.", rows="10", [(ngModel)]="swipeRecord"></textarea>
                     <label id="target-hours-input" for="target-hours">Target Hours</label><br>
-                    <input (input)="onTargetHourInput($event)" (paste)="onTargetHourPaste($event)" type="number" id="target-hours" name="target-hours", value={{defaultTargetHours}}><br>
+                    <input (input)="validateTargetHours()" type="number" id="target-hours" name="target-hours", [(ngModel)]="targetHours"><br>
                     <div id="target-time-alert-container" *ngIf="!isValidTargetHours">
                         <mat-icon id="info-button-target-hour">info</mat-icon>
-                        <span>Target time should be from 1 to 10.</span>
+                        <span>{{targetHourAlert}}</span>
                     </div>
                     <div class="swipe-calculation-buttons-container">
                         <div>
