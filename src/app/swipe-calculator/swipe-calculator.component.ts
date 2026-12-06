@@ -3,6 +3,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { BayStatus } from './models/BayStatus';
 import { CustomTime } from './models/CustomTime';
 import { min } from 'rxjs';
+import { StorageService } from '../storage.service';
 
 @Component({
   selector: 'app-swipe-calculator',
@@ -30,7 +31,7 @@ public timeLeftToCompleteEffectiveHours: CustomTime|undefined;
 public isPreviousOrNextDaySwipe: boolean = false;
 public previousOrNextDayAlertMessage: string = '';
 
-  constructor() {
+  constructor(private storageService: StorageService) {
     this.targetHours = this.defaultTargetHours;
   }
 
@@ -38,6 +39,9 @@ public previousOrNextDayAlertMessage: string = '';
     this.timerId = setInterval(() => {
       this.currentDateTime = new Date();
     }, 1000);
+    this.swipeRecord= this.storageService.getData();
+    if(this.swipeRecord!=undefined && this.swipeRecord!=null)
+      this.parseAndSegregateSwipes(this.swipeRecord)
   }
 
   ngOnDestroy(): void {
@@ -48,8 +52,10 @@ public previousOrNextDayAlertMessage: string = '';
 
   onFormSwipeInput(): void{
     // console.log("swipe paste or input", this.swipeRecord);
-    if(this.swipeRecord !=null)
+    if(this.swipeRecord !=null){
       this.parseAndSegregateSwipes(this.swipeRecord);
+      this.storageService.setData(this.swipeRecord);
+    }
   }
 
   validateTargetHours():void{
@@ -82,6 +88,7 @@ public previousOrNextDayAlertMessage: string = '';
     this.inSwipesList =[];
     this.outSwipesList=[];
     this.swipeDate=undefined;
+    this.storageService.clear();
   }
 
   public parseAndSegregateSwipes(rawText: string): void {
