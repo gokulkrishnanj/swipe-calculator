@@ -31,7 +31,7 @@
 
 input {
     box-sizing: border-box;
-    border: 2px solid rgb(36, 35, 35);
+    border: 1px solid rgb(190, 190, 190);
     border-radius: 10px;
     height: 30px;
     margin: 10px 0px;
@@ -65,7 +65,7 @@ input:focus {
     min-height: 200px;
     resize: vertical;
     display: block;
-    border: 2px solid rgb(36, 35, 35);
+    border: 1px solid rgb(190, 190, 190);
     border-radius: 20px;
     margin: 12px 0;
     padding: 12px;
@@ -83,9 +83,10 @@ textarea:hover{
 }
 
 .swipe-records-deatils-input, .swipe-calculation-results-container{
-    border: 2px solid rgb(36, 35, 35);
+    border: 1px solid rgb(190, 190, 190);
     border-radius: 10px;
     padding: 20px;
+    background-color: #0b0b0b;
 }
 
 .swipe-records-deatils-input{
@@ -267,7 +268,7 @@ textarea:hover{
 
 .format-info-container{
    box-sizing: border-box;
-   border: 2px solid #9a9696;
+   border: 1px solid rgb(190, 190, 190);
    border-radius: 10px;
    display: flex;
    align-items: center;

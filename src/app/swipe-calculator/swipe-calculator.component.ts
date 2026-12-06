@@ -27,6 +27,8 @@ public targetHourAlert: string| undefined='';
 public bayInsideTime: CustomTime | undefined;
 public bayOutSideTime: CustomTime | undefined;
 public timeLeftToCompleteEffectiveHours: CustomTime|undefined;
+public isPreviousOrNextDaySwipe: boolean = false;
+public previousOrNextDayAlertMessage: string = '';
 
   constructor() {
     this.targetHours = this.defaultTargetHours;
@@ -112,6 +114,8 @@ public timeLeftToCompleteEffectiveHours: CustomTime|undefined;
     // console.log('swipe date::', this.swipeDate);
     if(this.swipeDate!=undefined && this.swipeDate!=null && this.swipeDate!=currentDate){
         this.bayStatus = this.swipeDate>currentDate?BayStatus.NextDay:BayStatus.PreviousDay;
+        this.isPreviousOrNextDaySwipe = true;
+        this.previousOrNextDayAlertMessage = this.bayStatus === BayStatus.PreviousDay?"The swipe period is alredy ended":"Please enter today's swipe";
     }
     else{
       if(this.allSwipes.length%2===0){

@@ -47,8 +47,13 @@
                     Format date
                 </span> -->
         </div>
-        <!-- <div class= "swipe-calculation-results-container">
-            rebhjewnjr
-        </div> -->
+        <div class= "swipe-calculation-results-container">
+            <div id="invalid-alert-container" *ngIf="isPreviousOrNextDaySwipe; else resultBlock">
+                <span style="color: white;"  class="invalid-alert-message-container">{{previousOrNextDayAlertMessage}}</span>
+            </div>
+            <ng-template #resultBlock>
+                <div style="color: white">wdvyhioqudwhjiwqoed</div>
+            </ng-template>
+        </div>
     </div>
 </div>
